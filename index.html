@@ -3,166 +3,973 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>Assistant | Android Apps Store</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="Assistant - Discover and download Android apps.">
+<title>Assistant — App Store</title>
+
 <style>
+:root{
+  --bg:#090d18;
+  --panel:#111827;
+  --panel2:#172238;
+  --blue:#3985ff;
+  --blue2:#65a5ff;
+  --text:#f5f7fc;
+  --muted:#929db1;
+  --line:#263249;
+  --green:#38c98b;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#172033}
-header{background:#101827;color:white;padding:20px 6%}
-nav{display:flex;align-items:center;gap:12px}
-.logo{background:#1677f5;color:white;border-radius:12px;padding:12px;font-size:23px;font-weight:bold}
-.brand{font-size:24px;font-weight:bold}
-.hero{background:linear-gradient(120deg,#10213f,#1769df);color:white;padding:55px 7%;text-align:center}
-.hero h1{font-size:36px;margin:0 0 12px}
-.hero p{color:#dceaff;line-height:1.6}
-.search{margin:24px auto 0;max-width:500px}
-.search input{width:100%;padding:16px;border:0;border-radius:12px;font-size:16px}
-main{max-width:1100px;margin:35px auto;padding:0 18px}
-.heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.heading h2{font-size:24px}
-.count{color:#64748b;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
-.card{background:white;border:1px solid #e5eaf2;border-radius:17px;padding:20px;box-shadow:0 5px 18px #1720330b}
-.app-icon{width:65px;height:65px;border-radius:17px;background:#e8f1ff;display:grid;place-items:center;font-size:32px;margin-bottom:15px}
-.card h3{margin:8px 0;font-size:19px}
-.card p{font-size:14px;color:#64748b;min-height:35px;line-height:1.5}
-.tag{font-size:12px;color:#1769df;background:#edf4ff;padding:6px 10px;border-radius:20px}
-.download{display:block;margin-top:18px;background:#1769df;color:white;text-align:center;text-decoration:none;padding:12px;border-radius:10px;font-weight:bold}
-.download:hover{background:#1054bb}
-footer{text-align:center;padding:30px;background:#101827;color:#cbd5e1;margin-top:45px;font-size:13px}
-footer strong{color:white}
-.empty{display:none;text-align:center;padding:40px;color:#64748b}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,94%);margin:auto}
+
+/* HEADER */
+header{
+  background:#0b1120;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.topbar{
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+.brand{
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:-1.4px;
+  white-space:nowrap;
+}
+.brand span{color:var(--blue)}
+.header-actions{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.lang{
+  background:#172238;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:9px;
+  outline:none;
+}
+.profile{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#3985ff,#764bda);
+  font-weight:800;
+}
+
+/* SEARCH */
+.search-area{padding:18px 0}
+.search{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:#172238;
+  border:1px solid #2a3852;
+  border-radius:13px;
+  padding:0 16px;
+  height:51px;
+  transition:.2s;
+}
+.search:focus-within{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #3985ff20;
+}
+.search span{font-size:21px;color:#a8b6cb}
+.search input{
+  width:100%;
+  border:0;
+  outline:0;
+  color:white;
+  background:transparent;
+  font-size:14px;
+}
+.search input::placeholder{color:#8794a9}
+
+/* NAV TABS */
+.tabs{
+  display:flex;
+  gap:30px;
+  overflow-x:auto;
+  scrollbar-width:none;
+  border-bottom:1px solid var(--line);
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  background:none;
+  border:0;
+  color:var(--muted);
+  padding:13px 2px;
+  white-space:nowrap;
+  font-size:14px;
+  font-weight:700;
+  position:relative;
+}
+.tab.active{color:#78aaff}
+.tab.active:after{
+  content:"";
+  height:3px;
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  background:var(--blue);
+  border-radius:4px;
+}
+
+/* MAIN */
+main{padding:28px 0 110px}
+.section{margin-bottom:39px}
+.heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:19px;
+  gap:10px;
+}
+.heading h2{
+  font-size:21px;
+  margin:0;
+  letter-spacing:-.5px;
+}
+.heading a{
+  color:#75aaff;
+  font-size:12px;
+  font-weight:700;
+}
+.eyebrow{
+  color:var(--blue2);
+  font-size:10px;
+  letter-spacing:1.7px;
+  font-weight:800;
+  margin-bottom:9px;
+}
+
+/* FEATURED */
+.featured{
+  background:
+    radial-gradient(circle at 85% 15%,#3985ff55,transparent 36%),
+    linear-gradient(115deg,#15233c,#101a30 70%,#173d79);
+  border:1px solid #31476d;
+  border-radius:21px;
+  min-height:235px;
+  padding:29px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  overflow:hidden;
+  position:relative;
+}
+.featured-content{position:relative;z-index:2;max-width:560px}
+.featured h1{
+  font-size:32px;
+  line-height:1.15;
+  margin:8px 0 11px;
+  letter-spacing:-1px;
+}
+.featured p{
+  color:#c0cce0;
+  font-size:13px;
+  line-height:1.8;
+  max-width:440px;
+  margin:0 0 19px;
+}
+.featured-icon{
+  width:145px;
+  height:145px;
+  flex-shrink:0;
+  border-radius:35px;
+  display:grid;
+  place-items:center;
+  font-size:72px;
+  font-weight:900;
+  color:white;
+  background:linear-gradient(145deg,#4d9bff,#1550bb);
+  box-shadow:0 18px 50px #0005;
+  transform:rotate(7deg);
+}
+.primary-btn{
+  border:0;
+  background:var(--blue);
+  color:white;
+  border-radius:9px;
+  padding:12px 20px;
+  font-weight:750;
+  font-size:12px;
+}
+.primary-btn:hover{background:#5b9aff}
+
+/* APP CARDS */
+.apps-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:17px;
+}
+.app-card{
+  background:var(--panel);
+  border:1px solid #202d43;
+  border-radius:16px;
+  padding:17px;
+  transition:.22s;
+  cursor:pointer;
+  min-width:0;
+}
+.app-card:hover{
+  background:#18243a;
+  border-color:#3a69ad;
+  transform:translateY(-3px);
+}
+.app-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.app-icon{
+  width:61px;
+  height:61px;
+  border-radius:17px;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+  font-weight:900;
+  color:white;
+  box-shadow:inset 0 1px 1px #ffffff55;
+}
+.c1{background:linear-gradient(145deg,#4d9bff,#1747bc)}
+.c2{background:linear-gradient(145deg,#ffb65f,#df6328)}
+.c3{background:linear-gradient(145deg,#3bd49e,#08765a)}
+.c4{background:linear-gradient(145deg,#45516c,#111a2b)}
+.c5{background:linear-gradient(145deg,#ad8aff,#6842d3)}
+.c6{background:linear-gradient(145deg,#42c9e4,#126b9c)}
+.c7{background:linear-gradient(145deg,#ff7eaa,#bb3b69)}
+.c8{background:linear-gradient(145deg,#eac46b,#a66c16)}
+.c9{background:linear-gradient(145deg,#8299bd,#344969)}
+.c10{background:linear-gradient(145deg,#4bc98a,#14734f)}
+.tag{
+  font-size:9px;
+  color:#9abfff;
+  background:#1d3457;
+  padding:6px 8px;
+  border-radius:20px;
+  white-space:nowrap;
+}
+.app-card h3{
+  margin:16px 0 6px;
+  font-size:15px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.app-card p{
+  margin:0;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  min-height:36px;
+}
+.app-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:1px solid #263249;
+  margin-top:13px;
+  padding-top:12px;
+  gap:5px;
+}
+.app-footer small{color:#8493a9;font-size:10px}
+.app-footer button{
+  border:0;
+  background:#203d67;
+  color:#a8ccff;
+  border-radius:7px;
+  padding:8px 10px;
+  font-size:10px;
+  font-weight:800;
+}
+.app-footer button:hover{background:var(--blue);color:white}
+
+/* HORIZONTAL FEATURED LIST */
+.horizontal{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  background:var(--panel);
+  border:1px solid #202d43;
+  border-radius:15px;
+  overflow:hidden;
+}
+.list-item{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:15px;
+  border-bottom:1px solid #263249;
+  cursor:pointer;
+}
+.list-item:last-child{border-bottom:0}
+.list-item:hover{background:#19253a}
+.list-item .app-icon{width:53px;height:53px;flex-shrink:0}
+.list-info{flex:1;min-width:0}
+.list-info h3{margin:0 0 5px;font-size:14px}
+.list-info p{margin:0;color:var(--muted);font-size:11px}
+.list-arrow{color:#80b2ff;font-size:20px}
+
+/* DETAILS MODAL */
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  background:#030711d9;
+  backdrop-filter:blur(7px);
+  overflow-y:auto;
+}
+.modal.open{display:flex}
+.dialog{
+  width:min(500px,100%);
+  background:#121d30;
+  border:1px solid #30405b;
+  border-radius:21px;
+  padding:26px;
+  position:relative;
+  box-shadow:0 25px 90px #0008;
+  margin:auto;
+}
+.close{
+  position:absolute;
+  top:14px;
+  right:15px;
+  width:34px;
+  height:34px;
+  border:0;
+  border-radius:50%;
+  background:#25334a;
+  color:white;
+  font-size:21px;
+}
+.detail-head{
+  display:flex;
+  align-items:center;
+  gap:17px;
+  margin:15px 0 22px;
+}
+.detail-head .app-icon{
+  width:83px;
+  height:83px;
+  font-size:36px;
+  flex-shrink:0;
+}
+.detail-head h2{font-size:22px;margin:0 0 7px}
+.detail-head p{font-size:12px;color:var(--muted);margin:0}
+.detail-description{
+  color:#bac7da;
+  line-height:1.8;
+  font-size:13px;
+}
+.metadata{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:21px 0;
+}
+.meta{
+  background:#1c2a41;
+  border-radius:10px;
+  padding:13px 8px;
+  text-align:center;
+}
+.meta strong{display:block;font-size:13px;margin-bottom:5px}
+.meta small{font-size:10px;color:var(--muted)}
+.download{
+  display:block;
+  text-align:center;
+  background:var(--blue);
+  color:white;
+  border-radius:10px;
+  padding:15px;
+  font-size:14px;
+  font-weight:800;
+}
+.download.disabled{
+  background:#34435a;
+  color:#a5b1c3;
+  pointer-events:none;
+}
+.notice{
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  margin:12px 0 0;
+}
+
+/* BOTTOM NAV */
+.bottom-nav{
+  position:fixed;
+  z-index:30;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#0d1525f5;
+  border-top:1px solid #263249;
+  backdrop-filter:blur(15px);
+  display:flex;
+  justify-content:center;
+}
+.bottom-inner{
+  width:min(650px,100%);
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+}
+.bottom-item{
+  background:none;
+  border:0;
+  color:#8290a7;
+  padding:12px 5px 10px;
+  font-size:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+}
+.bottom-item .symbol{font-size:20px}
+.bottom-item.active{color:#72aaff}
+.empty{
+  display:none;
+  padding:45px 10px;
+  text-align:center;
+  color:var(--muted);
+}
+.empty strong{display:block;color:white;margin:10px}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--line);
+  background:#0b1120;
+  padding:30px 0 100px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+footer strong{font-size:21px;color:white}
+footer strong span{color:var(--blue)}
+
+body.rtl{direction:rtl}
+body.rtl .close{right:auto;left:15px}
+body.rtl .featured-content{text-align:right}
+
+@media(max-width:900px){
+  .apps-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .container{width:93%}
+  .topbar{height:65px}
+  .brand{font-size:24px}
+  .profile{width:34px;height:34px}
+  .featured{padding:22px;min-height:190px}
+  .featured h1{font-size:25px}
+  .featured p{font-size:11px}
+  .featured-icon{width:91px;height:91px;border-radius:24px;font-size:44px}
+  .apps-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .app-card{padding:13px}
+  .app-icon{width:53px;height:53px;border-radius:15px;font-size:23px}
+  .app-card h3{font-size:13px}
+  .app-card p{font-size:10px}
+  .tag{font-size:8px;padding:5px 6px}
+  .app-footer button{padding:8px 7px;font-size:9px}
+  .heading h2{font-size:18px}
+  .tabs{gap:23px}
+  main{padding-top:21px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<nav>
-<div class="logo">A</div>
-<div class="brand">Assistant</div>
-</nav>
+  <div class="container topbar">
+    <a href="#" class="brand">Assistant<span>.</span></a>
+    <div class="header-actions">
+      <select class="lang" id="lang" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="fr">FR</option>
+        <option value="ar">AR</option>
+      </select>
+      <div class="profile">A</div>
+    </div>
+  </div>
+  <div class="container search-area">
+    <div class="search">
+      <span>⌕</span>
+      <input id="search" type="search" placeholder="Search apps and more...">
+    </div>
+  </div>
+  <div class="container">
+    <nav class="tabs">
+      <button class="tab active" data-page="home" data-key="home">For you</button>
+      <button class="tab" data-page="apps" data-key="apps">Apps</button>
+      <button class="tab" data-page="games" data-key="games">Games</button>
+      <button class="tab" data-page="popular" data-key="popular">Popular</button>
+    </nav>
+  </div>
 </header>
 
-<section class="hero">
-<h1>Discover Your Next App</h1>
-<p>Explore useful Android applications.<br>Download your favorite apps in one place.</p>
-<div class="search">
-<input id="search" type="search" placeholder="Search applications..." oninput="filterApps()">
-</div>
-</section>
+<main class="container">
 
-<main>
-<div class="heading">
-<h2>All Applications</h2>
-<span class="count">10 Android Apps</span>
-</div>
+  <section class="section" id="heroSection">
+    <div class="featured">
+      <div class="featured-content">
+        <div class="eyebrow">ASSISTANT • FEATURED</div>
+        <h1 id="heroTitle">Discover your next favorite app.</h1>
+        <p id="heroText">Explore a collection of Android applications in one place.</p>
+        <button class="primary-btn" id="featuredButton">Explore apps →</button>
+      </div>
+      <div class="featured-icon">A</div>
+    </div>
+  </section>
 
-<div class="grid" id="apps">
-<div class="card" data-name="assistant app">
-<div class="app-icon">🤖</div>
-<h3>Assistant App</h3>
-<p>Your smart mobile assistant.</p>
-<span class="tag">Utility</span>
-<a class="download" href="#" onclick="return comingSoon()">Download APK ↓</a>
-</div>
+  <section class="section" id="popularSection">
+    <div class="heading">
+      <h2 id="popularTitle">Recommended for you</h2>
+      <a href="#allApps" id="seeAll">See all →</a>
+    </div>
+    <div class="apps-grid" id="recommended"></div>
+  </section>
 
-<div class="card" data-name="aliphone">
-<div class="app-icon">📱</div>
-<h3>AliPhone</h3>
-<p>Discover shopping and great deals.</p>
-<span class="tag">Shopping</span>
-<a class="download" href="#" onclick="return comingSoon()">Download APK ↓</a>
-</div>
+  <section class="section" id="allApps">
+    <div class="heading">
+      <h2 id="allTitle">Explore apps</h2>
+      <span id="resultCount" style="font-size:11px;color:#929db1">10 apps</span>
+    </div>
+    <div class="apps-grid" id="appGrid"></div>
+    <div class="empty" id="empty">
+      <div style="font-size:40px">⌕</div>
+      <strong id="emptyTitle">No apps found</strong>
+      <span id="emptyText">Try a different search.</span>
+    </div>
+  </section>
 
-<div class="card" data-name="choice day">
-<div class="app-icon">🛍️</div>
-<h3>Choice Day</h3>
-<p>Explore your shopping experience.</p>
-<span class="tag">Shopping</span>
-<a class="download" href="#" onclick="return comingSoon()">Download APK ↓</a>
-</div>
+  <section class="section">
+    <div class="heading"><h2 id="newTitle">Discover more</h2></div>
+    <div class="horizontal" id="moreApps"></div>
+  </section>
 
-<div class="card" data-name="aliexpress black">
-<div class="app-icon">🛒</div>
-<h3>AliExpress Black</h3>
-<p>A comfortable dark shopping experience.</p>
-<span class="tag">Shopping</span>
-<a class="download" href="#" onclick="return comingSoon()">Download APK ↓</a>
-</div>
-
-<div class="card" data-name="app 05">
-<div class="app-icon">🌐</div>
-<h3>App 05</h3>
-<p>Discover this Android application.</p>
-<span class="tag">Android</span>
-<a class="download" href="#" onclick="return comingSoon()">Download APK ↓</a>
-</div>
-
-<div class="card" data-name="app 06">
-<div class="app-icon">⚡</div>
-<h3>App 06</h3>
-<p>Discover this Android application.</p>
-<span class="tag">Android</span>
-<a class="download" href="#" onclick="return comingSoon()">Download APK ↓</a>
-</div>
-
-<div class="card" data-name="app 07">
-<div class="app-icon">⭐</div>
-<h3>App 07</h3>
-<p>Discover this Android application.</p>
-<span class="tag">Android</span>
-<a class="download" href="#" onclick="return comingSoon()">Download APK ↓</a>
-</div>
-
-<div class="card" data-name="app 08">
-<div class="app-icon">🎯</div>
-<h3>App 08</h3>
-<p>Discover this Android application.</p>
-<span class="tag">Android</span>
-<a class="download" href="#" onclick="return comingSoon()">Download APK ↓</a>
-</div>
-
-<div class="card" data-name="app 09">
-<div class="app-icon">💎</div>
-<h3>App 09</h3>
-<p>Discover this Android application.</p>
-<span class="tag">Android</span>
-<a class="download" href="#" onclick="return comingSoon()">Download APK ↓</a>
-</div>
-
-<div class="card" data-name="app 10">
-<div class="app-icon">🚀</div>
-<h3>App 10</h3>
-<p>Discover this Android application.</p>
-<span class="tag">Android</span>
-<a class="download" href="#" onclick="return comingSoon()">Download APK ↓</a>
-</div>
-</div>
-
-<div class="empty" id="empty">No applications found.</div>
 </main>
 
 <footer>
-<strong>Assistant</strong>
-<p>Discover & Download Android Apps</p>
-<p>© 2026 Assistant. All rights reserved.</p>
+  <strong>Assistant<span>.</span></strong>
+  <p id="footerText">Discover. Explore. Download.</p>
+  <p>© <span id="year"></span> Assistant. All rights reserved.</p>
 </footer>
 
+<nav class="bottom-nav">
+  <div class="bottom-inner">
+    <button class="bottom-item active" data-bottom="home">
+      <span class="symbol">⌂</span><span data-key="home">For you</span>
+    </button>
+    <button class="bottom-item" data-bottom="apps">
+      <span class="symbol">▦</span><span data-key="apps">Apps</span>
+    </button>
+    <button class="bottom-item" data-bottom="games">
+      <span class="symbol">◈</span><span data-key="games">Games</span>
+    </button>
+    <button class="bottom-item" data-bottom="library">
+      <span class="symbol">▣</span><span data-key="library">Library</span>
+    </button>
+  </div>
+</nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="dialog">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <div class="detail-head">
+      <div class="app-icon c1" id="detailIcon">A</div>
+      <div>
+        <h2 id="detailName">Application</h2>
+        <p id="detailCategory">Android application</p>
+      </div>
+    </div>
+    <div class="eyebrow" id="detailPublisher">ASSISTANT STORE</div>
+    <p class="detail-description" id="detailDescription"></p>
+    <div class="metadata">
+      <div class="meta">
+        <strong id="detailVersion">1.0</strong>
+        <small id="versionLabel">Version</small>
+      </div>
+      <div class="meta">
+        <strong id="detailSize">—</strong>
+        <small id="sizeLabel">Size</small>
+      </div>
+      <div class="meta">
+        <strong>Android</strong>
+        <small id="platformLabel">Platform</small>
+      </div>
+    </div>
+    <a href="#" id="download" class="download disabled">Download APK</a>
+    <p class="notice" id="downloadNotice"></p>
+  </div>
+</div>
+
 <script>
-function filterApps(){
-const q=document.getElementById('search').value.toLowerCase();
-let count=0;
-document.querySelectorAll('.card').forEach(card=>{
-const show=card.dataset.name.includes(q);
-card.style.display=show?'block':'none';
-if(show)count++;
+/* ==========================================
+   ASSISTANT STORE
+   Edit downloadUrl to add your APK links.
+========================================== */
+
+const apps=[
+{
+ id:"assistant",name:"Assistant",initial:"A",color:"c1",
+ category:"utility",version:"1.0",size:"",
+ downloadUrl:"",
+ desc:{
+ en:"Your smart mobile assistant. Discover useful digital tools.",
+ fr:"Votre assistant mobile intelligent. Découvrez des outils numériques.",
+ ar:"مساعدك الذكي على الهاتف. اكتشف أدوات رقمية مفيدة."
+ }
+},
+{
+ id:"aliphone",name:"AliPhone",initial:"A",color:"c2",
+ category:"shopping",version:"1.0",size:"",
+ downloadUrl:"",
+ desc:{
+ en:"Discover online shopping and affordable products.",
+ fr:"Découvrez les achats en ligne et les produits abordables.",
+ ar:"اكتشف التسوق الإلكتروني والمنتجات بأسعار مناسبة."
+ }
+},
+{
+ id:"choice",name:"Choice Day",initial:"C",color:"c3",
+ category:"shopping",version:"1.0",size:"",
+ downloadUrl:"",
+ desc:{
+ en:"Enjoy a convenient shopping experience.",
+ fr:"Profitez d'une expérience d'achat pratique.",
+ ar:"استمتع بتجربة تسوق سهلة ومريحة."
+ }
+},
+{
+ id:"black",name:"AliExpress Black",initial:"B",color:"c4",
+ category:"shopping",version:"1.0",size:"",
+ downloadUrl:"",
+ desc:{
+ en:"A comfortable dark shopping experience.",
+ fr:"Une expérience de shopping avec une interface sombre.",
+ ar:"تجربة تسوق بواجهة داكنة ومريحة."
+ }
+},
+{
+ id:"app05",name:"App 05",initial:"05",color:"c5",
+ category:"utility",version:"1.0",size:"",
+ downloadUrl:"",
+ desc:{
+ en:"Discover another useful Android application.",
+ fr:"Découvrez une autre application Android utile.",
+ ar:"اكتشف تطبيق أندرويد مفيداً آخر."
+ }
+},
+{
+ id:"app06",name:"App 06",initial:"06",color:"c6",
+ category:"other",version:"1.0",size:"",
+ downloadUrl:"",
+ desc:{
+ en:"A new application for your Android device.",
+ fr:"Une nouvelle application pour votre appareil Android.",
+ ar:"تطبيق جديد لجهاز أندرويد الخاص بك."
+ }
+},
+{
+ id:"app07",name:"App 07",initial:"07",color:"c7",
+ category:"other",version:"1.0",size:"",
+ downloadUrl:"",
+ desc:{
+ en:"Explore more digital possibilities.",
+ fr:"Explorez davantage de possibilités numériques.",
+ ar:"اكتشف المزيد من الإمكانيات الرقمية."
+ }
+},
+{
+ id:"app08",name:"App 08",initial:"08",color:"c8",
+ category:"other",version:"1.0",size:"",
+ downloadUrl:"",
+ desc:{
+ en:"Discover useful features and tools.",
+ fr:"Découvrez des fonctionnalités et outils utiles.",
+ ar:"اكتشف ميزات وأدوات مفيدة."
+ }
+},
+{
+ id:"app09",name:"App 09",initial:"09",color:"c9",
+ category:"other",version:"1.0",size:"",
+ downloadUrl:"",
+ desc:{
+ en:"More apps for your digital lifestyle.",
+ fr:"Plus d'applications pour votre quotidien numérique.",
+ ar:"المزيد من التطبيقات لحياتك الرقمية."
+ }
+},
+{
+ id:"app10",name:"App 10",initial:"10",color:"c10",
+ category:"other",version:"1.0",size:"",
+ downloadUrl:"",
+ desc:{
+ en:"Discover your next useful application.",
+ fr:"Découvrez votre prochaine application utile.",
+ ar:"اكتشف تطبيقك المفيد القادم."
+ }
+}
+];
+
+const words={
+ en:{
+ home:"For you",apps:"Apps",games:"Games",popular:"Popular",
+ library:"Library",search:"Search apps and more...",
+ hero:"Discover your next favorite app.",
+ heroText:"Explore a collection of Android applications in one place.",
+ explore:"Explore apps",recommended:"Recommended for you",
+ see:"See all →",all:"Explore apps",more:"Discover more",
+ empty:"No apps found",try:"Try a different search.",
+ view:"View details",download:"Download APK",
+ coming:"Coming soon",version:"Version",size:"Size",
+ platform:"Platform",notice:"This application is not available for download yet.",
+ shopping:"Shopping",utility:"Utility",other:"Other",
+ footer:"Discover. Explore. Download."
+ },
+ fr:{
+ home:"Pour vous",apps:"Applications",games:"Jeux",popular:"Populaires",
+ library:"Bibliothèque",search:"Rechercher des applications...",
+ hero:"Découvrez votre prochaine application préférée.",
+ heroText:"Explorez une collection d'applications Android en un seul endroit.",
+ explore:"Explorer",recommended:"Recommandé pour vous",
+ see:"Tout voir →",all:"Explorer les applications",more:"Découvrir davantage",
+ empty:"Aucune application trouvée",try:"Essayez une autre recherche.",
+ view:"Voir les détails",download:"Télécharger APK",
+ coming:"Bientôt disponible",version:"Version",size:"Taille",
+ platform:"Plateforme",notice:"Cette application n'est pas encore disponible.",
+ shopping:"Shopping",utility:"Utilitaires",other:"Autres",
+ footer:"Découvrez. Explorez. Téléchargez."
+ },
+ ar:{
+ home:"لك",apps:"التطبيقات",games:"الألعاب",popular:"الأكثر شعبية",
+ library:"مكتبتي",search:"ابحث عن التطبيقات...",
+ hero:"اكتشف تطبيقك المفضل القادم.",
+ heroText:"استكشف مجموعة من تطبيقات أندرويد في مكان واحد.",
+ explore:"استكشف التطبيقات",recommended:"مقترحة لك",
+ see:"عرض الكل ←",all:"استكشف التطبيقات",more:"اكتشف المزيد",
+ empty:"لم يتم العثور على تطبيقات",try:"جرّب بحثاً آخر.",
+ view:"عرض التفاصيل",download:"تحميل APK",
+ coming:"قريباً",version:"الإصدار",size:"الحجم",
+ platform:"المنصة",notice:"هذا التطبيق غير متاح للتحميل حالياً.",
+ shopping:"التسوق",utility:"أدوات",other:"أخرى",
+ footer:"اكتشف. استكشف. حمّل."
+ }
+};
+
+let language="en";
+let currentPage="home";
+let query="";
+const $=id=>document.getElementById(id);
+const t=key=>words[language][key]||key;
+
+function categoryName(category){
+ return t(category);
+}
+
+function makeCard(app){
+ const card=document.createElement("article");
+ card.className="app-card";
+ card.tabIndex=0;
+ card.setAttribute("role","button");
+ card.innerHTML=`
+ <div class="app-top">
+   <div class="app-icon ${app.color}">${app.initial}</div>
+   <span class="tag">${categoryName(app.category)}</span>
+ </div>
+ <h3></h3>
+ <p></p>
+ <div class="app-footer">
+   <small>Android</small>
+   <button type="button">${t("view")}</button>
+ </div>`;
+ card.querySelector("h3").textContent=app.name;
+ card.querySelector("p").textContent=app.desc[language];
+ card.addEventListener("click",()=>showDetails(app.id));
+ card.addEventListener("keydown",e=>{
+   if(e.key==="Enter"||e.key===" "){
+     e.preventDefault();showDetails(app.id);
+   }
+ });
+ card.querySelector("button").addEventListener("click",e=>{
+   e.stopPropagation();showDetails(app.id);
+ });
+ return card;
+}
+
+function render(){
+ const filtered=apps.filter(app=>{
+   const text=(app.name+" "+app.desc[language]).toLowerCase();
+   const matches=text.includes(query.toLowerCase());
+   const matchesPage=
+     currentPage==="home"||
+     currentPage==="popular"||
+     (currentPage==="apps"&&app.category!=="games")||
+     (currentPage==="games"&&app.category==="games")||
+     currentPage==="library";
+   return matches&&matchesPage;
+ });
+
+ $("appGrid").innerHTML="";
+ filtered.forEach(app=>$("appGrid").appendChild(makeCard(app)));
+ $("resultCount").textContent=filtered.length+" "+t("apps").toLowerCase();
+ $("empty").style.display=filtered.length?"none":"block";
+
+ $("recommended").innerHTML="";
+ apps.slice(0,4).forEach(app=>$("recommended").appendChild(makeCard(app)));
+
+ $("moreApps").innerHTML="";
+ apps.slice(4,10).forEach(app=>{
+   const row=document.createElement("div");
+   row.className="list-item";
+   row.innerHTML=`
+     <div class="app-icon ${app.color}">${app.initial}</div>
+     <div class="list-info"><h3></h3><p></p></div>
+     <span class="list-arrow">›</span>`;
+   row.querySelector("h3").textContent=app.name;
+   row.querySelector("p").textContent=app.desc[language];
+   row.addEventListener("click",()=>showDetails(app.id));
+   $("moreApps").appendChild(row);
+ });
+
+ $("popularSection").style.display=
+   currentPage==="home"&&!query?"block":"none";
+ $("heroSection").style.display=
+   currentPage==="home"&&!query?"block":"none";
+}
+
+function showDetails(id){
+ const app=apps.find(a=>a.id===id);
+ if(!app)return;
+
+ $("detailIcon").className="app-icon "+app.color;
+ $("detailIcon").textContent=app.initial;
+ $("detailName").textContent=app.name;
+ $("detailCategory").textContent=categoryName(app.category);
+ $("detailDescription").textContent=app.desc[language];
+ $("detailVersion").textContent=app.version;
+ $("detailSize").textContent=app.size||"—";
+ $("versionLabel").textContent=t("version");
+ $("sizeLabel").textContent=t("size");
+ $("platformLabel").textContent=t("platform");
+
+ const link=$("download");
+ if(app.downloadUrl){
+   link.href=app.downloadUrl;
+   link.classList.remove("disabled");
+   link.textContent=t("download");
+   link.target="_blank";
+   $("downloadNotice").textContent="";
+ }else{
+   link.href="#";
+   link.classList.add("disabled");
+   link.textContent=t("coming");
+   $("downloadNotice").textContent=t("notice");
+ }
+ $("modal").classList.add("open");
+ document.body.style.overflow="hidden";
+}
+
+function closeModal(){
+ $("modal").classList.remove("open");
+ document.body.style.overflow="";
+}
+
+$("close").addEventListener("click",closeModal);
+$("modal").addEventListener("click",e=>{
+ if(e.target===$("modal"))closeModal();
 });
-document.getElementById('empty').style.display=count?'none':'block';
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeModal();
+});
+
+function setPage(page){
+ currentPage=page;
+ document.querySelectorAll(".tab").forEach(btn=>{
+   btn.classList.toggle("active",btn.dataset.page===page);
+ });
+ document.querySelectorAll(".bottom-item").forEach(btn=>{
+   btn.classList.toggle("active",btn.dataset.bottom===page);
+ });
+ render();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-function comingSoon(){
-alert('Download link will be available soon!');
-return false;
+
+document.querySelectorAll(".tab").forEach(btn=>{
+ btn.addEventListener("click",()=>setPage(btn.dataset.page));
+});
+document.querySelectorAll(".bottom-item").forEach(btn=>{
+ btn.addEventListener("click",()=>setPage(btn.dataset.bottom));
+});
+
+$("featuredButton").addEventListener("click",()=>{
+ setPage("apps");
+ $("allApps").scrollIntoView({behavior:"smooth"});
+});
+
+$("search").addEventListener("input",e=>{
+ query=e.target.value.trim();
+ render();
+});
+
+function setLanguage(lang){
+ language=lang;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.body.classList.toggle("rtl",lang==="ar");
+ $("search").placeholder=t("search");
+
+ document.querySelectorAll("[data-key]").forEach(el=>{
+   el.textContent=t(el.dataset.key);
+ });
+ $("heroTitle").textContent=t("hero");
+ $("heroText").textContent=t("heroText");
+ $("featuredButton").textContent=t("explore")+" →";
+ $("popularTitle").textContent=t("recommended");
+ $("seeAll").textContent=t("see");
+ $("allTitle").textContent=t("all");
+ $("newTitle").textContent=t("more");
+ $("emptyTitle").textContent=t("empty");
+ $("emptyText").textContent=t("try");
+ $("footerText").textContent=t("footer");
+ render();
 }
+
+$("lang").addEventListener("change",e=>setLanguage(e.target.value));
+$("year").textContent=new Date().getFullYear();
+
+setLanguage("en");
 </script>
 </body>
 </html>
