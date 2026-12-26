@@ -1,66 +1,86 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr"><head><meta charset="UTF-8">
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#030821"><title>Assistant Lite</title>
+<meta name="theme-color" content="#030821">
+<title>Assistant Lite</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--u:calc(min(100vw,480px)/841)}
-body{background:#030821;color:#fff;font-family:Inter,Tajawal,sans-serif}
-[dir=rtl] body{font-family:Tajawal,Inter,sans-serif}
-main{width:calc(841*var(--u));margin:auto;padding-top:calc(72*var(--u));overflow:hidden}
-header{display:flex;align-items:flex-start;gap:calc(22*var(--u));padding:0 calc(22*var(--u)) 0 calc(28*var(--u));height:calc(203*var(--u))}
-[dir=rtl] header{padding:0 calc(28*var(--u)) 0 calc(22*var(--u))}
-.logo{width:calc(166*var(--u))}
-.brand{flex:1;min-width:0;white-space:nowrap;padding-top:calc(22*var(--u))}
-h1{font-size:calc(54*var(--u));line-height:1.2}h1 span{color:#ffc900}
-.tag{font-size:calc(23*var(--u));font-style:italic;font-weight:600}
-.line{width:calc(140*var(--u));height:calc(12*var(--u));border-top:calc(5*var(--u)) solid #ffc900;border-radius:50%;margin:calc(12*var(--u)) auto 0;transform:rotate(-4deg)}
+:root{--u:min(1vw,4.8px)}
+body{background:#030821;color:#fff;font-family:Inter,Tajawal,sans-serif;overflow-x:hidden}
+body[dir=rtl]{font-family:Tajawal,Inter,sans-serif}
+main{width:min(100%,480px);margin:auto;padding:24px 0 0;overflow:hidden}
+header{display:flex;align-items:center;gap:12px;padding:0 14px 20px;min-height:116px}
+.logo{width:82px;height:82px;flex:none}
+.brand{flex:1;min-width:0}
+h1{font-size:clamp(23px,7vw,32px);line-height:1.15;white-space:nowrap}
+h1 span{color:#ffc900}
+.tag{font-size:clamp(10px,3vw,14px);font-style:italic;font-weight:600;white-space:nowrap}
+.line{width:70px;border-top:3px solid #ffc900;border-radius:50%;margin:8px auto 0;transform:rotate(-4deg)}
 button{font-family:inherit;cursor:pointer;color:inherit}
-#lang{display:flex;align-items:center;gap:calc(14*var(--u));margin-top:calc(32*var(--u));height:calc(88*var(--u));padding:0 calc(24*var(--u));border-radius:99px;border:2px solid #164bca;background:#08133a;font-size:calc(30*var(--u));font-weight:800}
-#lang svg{width:calc(44*var(--u));height:calc(44*var(--u));fill:none;stroke:#fff;stroke-width:1.7}
-.hero{position:relative;margin:0 calc(21*var(--u));height:calc(390*var(--u));border-radius:calc(44*var(--u));border:2px solid #343bff;overflow:hidden;padding:calc(42*var(--u)) calc(38*var(--u));background:linear-gradient(105deg,#2a1fd0,#0b2fc0 55%,#1b14a8)}
-.cart{position:absolute;width:calc(362*var(--u));right:calc(8*var(--u));top:calc(8*var(--u))}
-[dir=rtl] .cart{right:auto;left:calc(8*var(--u))}
-.copy{position:relative;width:calc(420*var(--u))}
-h2{font-size:calc(52*var(--u));line-height:1.22;font-style:italic;font-weight:800;white-space:nowrap}
-h2 span{display:block;color:#ffd000;text-decoration:underline;text-decoration-thickness:calc(4*var(--u));text-underline-offset:calc(10*var(--u))}
-.copy p{font-size:calc(27*var(--u));font-weight:600;line-height:1.4;margin:calc(18*var(--u)) 0 calc(22*var(--u))}
-#go{border:0;border-radius:99px;background:#ffc900;color:#11142d;font-weight:800;font-size:calc(27*var(--u));padding:calc(20*var(--u)) calc(28*var(--u));margin-inline-start:calc(-12*var(--u))}
-.cards{padding:calc(52*var(--u)) calc(21*var(--u)) 0;display:grid;gap:calc(26*var(--u))}
-.card{display:flex;align-items:center;gap:calc(36*var(--u));height:calc(164*var(--u));padding:0 calc(26*var(--u));border-radius:calc(42*var(--u));border:2px solid #1c2f9e;background:linear-gradient(100deg,#0b1c5c,#08103a)}
-.card img{width:calc(156*var(--u))}
+#lang{display:flex;align-items:center;gap:7px;padding:10px 12px;border-radius:99px;border:2px solid #164bca;background:#08133a;font-size:15px;font-weight:800;flex:none}
+#lang svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:1.7}
+.hero{position:relative;margin:0 12px;height:194px;border-radius:25px;border:2px solid #343bff;overflow:hidden;padding:20px;background:radial-gradient(ellipse at 85% 95%,#a000ff 0,transparent 34%),linear-gradient(105deg,#2a1fd0,#0b2fc0 55%,#1b14a8);box-shadow:0 0 18px #3125ff66}
+.cart{position:absolute;width:48%;height:94%;right:1%;top:3%;filter:drop-shadow(0 6px 6px #05052a88)}
+body[dir=rtl] .cart{right:auto;left:1%}
+.copy{position:relative;width:65%;z-index:1}
+h2{font-size:clamp(23px,7.4vw,34px);line-height:1.22;font-style:italic;font-weight:800;white-space:nowrap}
+h2 span{display:block;color:#ffd000;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.copy p{font-size:clamp(13px,3.8vw,17px);font-weight:600;line-height:1.4;margin:9px 0 12px}
+#go{border:0;border-radius:99px;background:#ffc900;color:#11142d;font-weight:800;font-size:clamp(12px,3.7vw,16px);padding:11px 16px}
+.cards{padding:25px 12px 0;display:grid;gap:13px}
+.card{display:flex;align-items:center;gap:14px;min-height:82px;padding:8px 12px;border-radius:23px;border:2px solid #1c2f9e;background:linear-gradient(100deg,#0b1c5c,#08103a);box-shadow:inset 0 0 16px #172d8c55,0 0 9px #101c7555}
+.card-icon{width:64px;height:64px;flex:none;filter:drop-shadow(0 4px 5px #0007)}
 .card div{flex:1;min-width:0}
-h3{font-size:calc(35*var(--u));margin-bottom:calc(8*var(--u))}
-.card p{font-size:calc(24*var(--u));color:#c3cbed;font-weight:600}
-.soon{min-width:calc(174*var(--u));padding:calc(22*var(--u)) 0;text-align:center;border-radius:99px;font-size:calc(29*var(--u));font-weight:800}
-.card b{font-size:calc(68*var(--u));line-height:1;margin-inline-start:calc(-16*var(--u))}
-[dir=rtl] .card b,[dir=rtl] #go i{display:inline-block;transform:scaleX(-1)}
+h3{font-size:clamp(16px,5vw,22px);margin-bottom:4px;white-space:nowrap}
+.card p{font-size:clamp(11px,3.4vw,15px);color:#c3cbed;font-weight:600;white-space:nowrap}
+.soon{min-width:88px;padding:12px 5px;text-align:center;border-radius:99px;font-size:clamp(12px,3.7vw,16px);font-weight:800}
+.card b{font-size:36px;line-height:1;margin-inline-start:-5px}
+body[dir=rtl] .card b,body[dir=rtl] #go i{display:inline-block;transform:scaleX(-1)}
 #go i{font-style:normal}
 .c1 .soon{background:linear-gradient(#0a94ff,#0054ed)}.c2 .soon{background:linear-gradient(#b51cff,#7200ee)}
 .c3 .soon{background:linear-gradient(#00e26a,#00ad55)}.c4 .soon{background:linear-gradient(#ff8c00,#ff4d00)}
-.waves{display:block;width:100%;margin-top:calc(58*var(--u))}
-</style></head><body><main>
-<header><img class="logo" src="logo.webp" alt="Assistant Lite">
-<div class="brand"><h1 dir="ltr">Assistant <span>Lite</span></h1><p class="tag" data-k="tag">Tout votre shopping au même endroit</p><div class="line"></div></div>
-<button id="lang" type="button" aria-label="Change language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span id="code">FR</span>▾</button></header>
-<section class="hero"><img class="cart" src="cart.webp" alt=""><div class="copy">
-<h2><b data-k="h1">Shop Smarter</b><span data-k="h2">Save More !</span></h2>
-<p data-k="desc">Découvrez les meilleures offres et applications</p>
-<button id="go" type="button"><span data-k="go">Explorer maintenant</span> <i>❯</i></button></div></section>
-<section class="cards"><article class="card c1"><img src="icon1.webp" alt=""><div><h3 data-k="t1">Mes tâches</h3><p data-k="d1">Organisez votre journée</p></div><span class="soon" data-k="soon">Bientôt</span><b>›</b></article><article class="card c2"><img src="icon2.webp" alt=""><div><h3 data-k="t2">Mes notes</h3><p data-k="d2">Notez vos idées</p></div><span class="soon" data-k="soon">Bientôt</span><b>›</b></article><article class="card c3"><img src="icon3.webp" alt=""><div><h3 data-k="t3">Mon budget</h3><p data-k="d3">Suivez votre argent</p></div><span class="soon" data-k="soon">Bientôt</span><b>›</b></article><article class="card c4"><img src="icon4.webp" alt=""><div><h3 data-k="t4">Ma santé</h3><p data-k="d4">Rappels pour boire</p></div><span class="soon" data-k="soon">Bientôt</span><b>›</b></article></section>
-<img class="waves" src="waves.webp" alt="">
-</main><script>
+.waves{display:block;width:100%;height:140px;margin-top:28px}
+@media(max-width:360px){header{gap:7px;padding-inline:9px}.logo{width:68px;height:68px}#lang{padding:8px}.card{gap:8px;padding-inline:8px}.card-icon{width:55px;height:55px}.soon{min-width:76px}.card b{font-size:30px}.hero{padding:17px}.copy{width:68%}}
+</style>
+</head>
+<body><main>
+<header>
+<svg class="logo" viewBox="0 0 166 166" role="img" aria-label="Assistant Lite logo">
+<defs><linearGradient id="lg" x2="1" y2="1"><stop stop-color="#a000ff"/><stop offset=".55" stop-color="#3424ff"/><stop offset="1" stop-color="#005cff"/></linearGradient><linearGradient id="gold"><stop stop-color="#ff9d00"/><stop offset="1" stop-color="#ffe600"/></linearGradient></defs>
+<rect x="2" y="2" width="162" height="162" rx="38" fill="url(#lg)" stroke="#6a51ff" stroke-width="3"/>
+<path d="M35 119 68 34h25l36 85h-25l-7-19H64l-7 19zM71 81h19l-10-27z" fill="white"/>
+<path d="M17 102c31 13 69 4 105-22 13-9 22-19 28-29-8 29-37 57-73 70-26 9-48 7-60-3z" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+<text x="111" y="62" font-size="29" font-weight="800" fill="#ffd000" font-style="italic">2</text></svg>
+<div class="brand"><h1>Assistant <span>Lite</span></h1><p class="tag" data-k="tag">Tout votre shopping au même endroit</p><div class="line"></div></div>
+<button id="lang" type="button" aria-label="Change language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span id="code">FR</span>▾</button>
+</header>
+<section class="hero">
+<svg class="cart" viewBox="0 0 360 340" aria-label="Shopping cart illustration">
+<defs><linearGradient id="basket" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#a9c9ff" stop-opacity=".65"/></linearGradient><linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ff73e7"/><stop offset="1" stop-color="#d000aa"/></linearGradient><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#25d8ff"/><stop offset="1" stop-color="#0066e8"/></linearGradient></defs>
+<path d="M20 68h43l28 170h184l43-124H78" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M113 105h39v111h-39z" fill="#ffad00"/><path d="M166 73h57v143h-57z" fill="url(#pink)"/><path d="M177 73c0-36 36-36 36 0M188 73c0-25 25-25 25 0" fill="none" stroke="#ff8be9" stroke-width="5"/><path d="M233 119h35v97h-35z" fill="url(#blue)"/><path d="M278 85l43 13-23 80-43-13z" fill="#f52691"/><text x="276" y="132" font-size="34" fill="white" font-weight="800" transform="rotate(15 276 132)">%</text>
+<path d="M88 114h220l-36 102H106z" fill="url(#basket)" fill-opacity=".22" stroke="#e9f4ff" stroke-width="8"/><path d="M102 145h195M110 178h174M138 115l14 100m51-100v100m52-100-13 100" stroke="#dceaff" stroke-width="5" opacity=".85"/><path d="M112 235h178" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="142" cy="266" r="20" fill="#111b53" stroke="#b8d5ff" stroke-width="8"/><circle cx="273" cy="266" r="20" fill="#111b53" stroke="#b8d5ff" stroke-width="8"/><path d="M318 43l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#ffe600"/></svg>
+<div class="copy"><h2><b data-k="h1">Shop Smarter</b><span data-k="h2">Save More !</span></h2><p data-k="desc">Découvrez les meilleures offres et applications</p><button id="go" type="button"><span data-k="go">Explorer maintenant</span> <i>❯</i></button></div>
+</section>
+<section class="cards">
+<article class="card c1"><svg class="card-icon" viewBox="0 0 156 146"><defs><linearGradient id="i1" x2="1" y2="1"><stop stop-color="#00baff"/><stop offset="1" stop-color="#1648ff"/></linearGradient></defs><rect x="2" y="2" width="152" height="142" rx="36" fill="url(#i1)" stroke="#168fff" stroke-width="3"/><rect x="38" y="25" width="80" height="100" rx="9" fill="#f4f7ff"/><rect x="62" y="17" width="32" height="15" rx="5" fill="#a8c8ef" stroke="#fff" stroke-width="3"/><path d="m51 55 7 7 13-15m-20 36 7 7 13-15m-20 36 7 7 13-15" fill="none" stroke="#078bff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M83 57h22M83 86h22M83 115h22" stroke="#a9b9d4" stroke-width="6" stroke-linecap="round"/></svg><div><h3 data-k="t1">Mes tâches</h3><p data-k="d1">Organisez votre journée</p></div><span class="soon" data-k="soon">Bientôt</span><b>›</b></article>
+<article class="card c2"><svg class="card-icon" viewBox="0 0 156 146"><defs><linearGradient id="i2" x2="1" y2="1"><stop stop-color="#ffe94a"/><stop offset="1" stop-color="#ffb900"/></linearGradient></defs><rect x="2" y="2" width="152" height="142" rx="36" fill="url(#i2)" stroke="#ffe45a" stroke-width="3"/><rect x="38" y="26" width="80" height="96" rx="8" fill="#fffdf2"/><path d="M53 50h45M53 75h45M53 100h32" stroke="#c3c5ca" stroke-width="6" stroke-linecap="round"/><path d="m90 109 37-67 12 7-37 67-17 10z" fill="#ef3340" stroke="#9b2632" stroke-width="3"/><path d="m127 42 8-13 12 7-8 13z" fill="#ffd18a"/></svg><div><h3 data-k="t2">Mes notes</h3><p data-k="d2">Notez vos idées</p></div><span class="soon" data-k="soon">Bientôt</span><b>›</b></article>
+<article class="card c3"><svg class="card-icon" viewBox="0 0 156 146"><defs><linearGradient id="i3" x2="1" y2="1"><stop stop-color="#00cfa5"/><stop offset="1" stop-color="#007caa"/></linearGradient></defs><rect x="2" y="2" width="152" height="142" rx="36" fill="url(#i3)" stroke="#00e5c4" stroke-width="3"/><path d="M76 27c-8 13-30 10-34 27-5 20 12 57 34 69 22-12 39-49 34-69-4-17-26-14-34-27z" fill="#ffc42c" stroke="#ffeb7a" stroke-width="4"/><path d="M76 28 58 14h36z" fill="#ff8b00"/><text x="76" y="91" text-anchor="middle" font-size="47" font-weight="800" fill="#fff">$</text><circle cx="116" cy="113" r="17" fill="#ffca24"/><circle cx="36" cy="121" r="12" fill="#ffd64a"/></svg><div><h3 data-k="t3">Mon budget</h3><p data-k="d3">Suivez votre argent</p></div><span class="soon" data-k="soon">Bientôt</span><b>›</b></article>
+<article class="card c4"><svg class="card-icon" viewBox="0 0 156 146"><defs><linearGradient id="i4" x2="1" y2="1"><stop stop-color="#bd00ff"/><stop offset="1" stop-color="#4a00d9"/></linearGradient></defs><rect x="2" y="2" width="152" height="142" rx="36" fill="url(#i4)" stroke="#d64cff" stroke-width="3"/><path d="M78 118C61 104 27 81 30 53c3-25 34-29 48-7 14-22 45-18 48 7 3 28-31 51-48 65z" fill="#ff315e" stroke="#ff8da5" stroke-width="4"/><path d="M42 77h20l9-18 12 37 10-19h21" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3 data-k="t4">Ma santé</h3><p data-k="d4">Rappels pour boire</p></div><span class="soon" data-k="soon">Bientôt</span><b>›</b></article>
+</section>
+<svg class="waves" viewBox="0 0 841 250" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="waveA"><stop stop-color="#9b00ff"/><stop offset=".5" stop-color="#282cff"/><stop offset="1" stop-color="#00aaff"/></linearGradient></defs><path d="M-20 90C150 170 230 205 360 145S610 20 860 55" fill="none" stroke="url(#waveA)" stroke-width="8"/><path d="M-20 160C160 235 250 245 390 190S650 80 860 110" fill="none" stroke="#5b20ff" stroke-width="5"/><path d="M-20 210C150 260 300 270 470 220S700 150 860 165" fill="none" stroke="#087cff" stroke-width="4"/></svg>
+</main>
+<script>
 const K="tag h1 h2 desc go t1 d1 t2 d2 t3 d3 t4 d4 soon".split(" ");
 const L={
 fr:["Tout votre shopping au même endroit","Shop Smarter","Save More !","Découvrez les meilleures offres et applications","Explorer maintenant","Mes tâches","Organisez votre journée","Mes notes","Notez vos idées","Mon budget","Suivez votre argent","Ma santé","Rappels pour boire","Bientôt"],
 en:["All your shopping in one place","Shop Smarter","Save More!","Discover great offers and useful apps","Explore now","My Tasks","Organize your day","My Notes","Write down your ideas","My Budget","Track your money","My Health","Hydration reminders","Soon"],
 ar:["كل تسوقك في مكان واحد","تسوّق بذكاء","ووفّر أكثر!","اكتشف أفضل العروض والتطبيقات المفيدة","اكتشف الآن","مهامي","نظّم يومك","ملاحظاتي","دوّن أفكارك","ميزانيتي","تابع أموالك","صحتي","تذكيرات لشرب الماء","قريباً"]};
 let cur="fr";try{cur=localStorage.getItem("assistantLiteLanguage")||"fr"}catch(e){}
-function set(l){if(!L[l])l="fr";cur=l;try{localStorage.setItem("assistantLiteLanguage",l)}catch(e){}
-document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";
-document.querySelectorAll("[data-k]").forEach(e=>e.textContent=L[l][K.indexOf(e.dataset.k)]);
-document.getElementById("code").textContent=l.toUpperCase()}
+function set(l){if(!L[l])l="fr";cur=l;try{localStorage.setItem("assistantLiteLanguage",l)}catch(e){}document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-k]").forEach(e=>e.textContent=L[l][K.indexOf(e.dataset.k)]);document.getElementById("code").textContent=l.toUpperCase()}
 document.getElementById("lang").onclick=()=>set({fr:"en",en:"ar",ar:"fr"}[cur]);
 document.getElementById("go").onclick=()=>document.querySelector(".cards").scrollIntoView({behavior:"smooth"});
 set(cur);
