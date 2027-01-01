@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Assistant Lite: shopping apps in one place</title>
+<meta name="description" content="Download the apps of eBay, Amazon, AliExpress, Temu, SHEIN and more, or shop on their websites.">
+<meta name="theme-color" content="#03061f">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="canonical" href="https://aliassistant.github.io/my-app-store/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aliassistant.github.io/my-app-store/">
+<meta property="og:title" content="Assistant Lite: shopping apps in one place">
+<meta property="og:description" content="Download the apps of eBay, Amazon, AliExpress, Temu, SHEIN and more, or shop on their websites.">
+<meta property="og:image" content="https://aliassistant.github.io/my-app-store/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--night:#03061f;--line:#1b2456;--press:#0d1440;--soft:#b9c2ea;--link:#86b6ff;--sun:#ffd21a;--ink:#140c30;--u:min(1vw,4.8px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--night);color:#fff;font-family:Roboto,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+main{max-width:480px;margin:auto}
+/* The banner artwork has fixed places for its words, so they are set against its width. */
+#hero{position:relative;direction:ltr}
+#hero img{display:block;width:100%;height:calc(var(--u)*81.784)}
+#hero .tx{position:absolute;white-space:nowrap;font-weight:700;line-height:1.2;pointer-events:none;text-align:left}
+#hero button{position:absolute;background:none;border:0;border-radius:99px}
+#hero button:active{background:#0003}
+#pl:active{background:#fff2!important}
+ul{list-style:none;padding:4px 16px 24px}
+li{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+li:last-child{border:0}
+.shop{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:16px 0;border-radius:16px}
+.shop:active{background:var(--press)}
+.tile{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:32px;font-weight:900;line-height:1}
+.txt{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;font-size:14px;line-height:1.35;color:var(--soft);overflow-wrap:anywhere}
+.txt b{font-size:18px;line-height:1.2;color:#fff}
+.on{color:var(--link);font-weight:600}
+.dl{flex:none;min-width:104px;max-width:42vw;min-height:48px;padding:0 16px;display:grid;place-items:center;border-radius:99px;background:var(--sun);color:var(--ink);font-size:15px;font-weight:700;text-align:center}
+.dl:active{background:#dfb000}
+dialog{width:min(94vw,460px);max-height:85vh;margin:auto;padding:16px;border-radius:24px;background:#101a52;color:#fff;border:0}
+dialog::backdrop{background:#000a}
+h3{text-align:center;font-size:18px;margin:4px 0 14px}
+.opt{display:block;width:100%;min-height:48px;text-align:start;font:inherit;font-weight:700;color:#fff;padding:12px 14px;border:0;border-radius:14px;background:none}
+.opt:active{background:#1f2c75}
+.opt.on{background:var(--sun);color:var(--ink)}
+.opt small{display:block;font-weight:400;opacity:.8;margin-top:2px}
+</style>
+</head>
+<body>
+<main>
+<div id="hero"><img src="hero.jpg" alt="Assistant Lite">
+<div class="tx" data-h="tag" style="left:30.3%;top:17.27%;width:44.6%;font-size:calc(var(--u)*3.07);font-style:italic"></div>
+<div class="tx" id="lg" style="left:87.73%;top:10.34%;width:8.4%;font-size:calc(var(--u)*2.97)"></div>
+<div class="tx" data-h="h1" style="left:6.88%;top:42.05%;width:50.6%;font-size:calc(var(--u)*6.6);font-style:italic;font-weight:800"></div>
+<div class="tx" data-h="h2" style="left:6.88%;top:52.05%;width:46.5%;font-size:calc(var(--u)*6.6);font-style:italic;font-weight:800;color:var(--sun)"></div>
+<div class="tx" data-h="sub" style="left:6.88%;top:65.68%;width:43.7%;font-size:calc(var(--u)*3.72);white-space:normal;line-height:1.16"></div>
+<div class="tx" data-h="go" style="left:11.43%;top:84.09%;width:29.7%;font-size:calc(var(--u)*3.63);color:var(--ink);text-align:center"></div>
+<button id="pl" aria-label="Language" style="left:78.35%;top:4.5%;width:19.3%;height:13.6%"></button>
+<button id="ex" style="left:6.5%;top:80.11%;width:39.2%;height:13.07%"></button>
+</div>
+<ul>
+<li><a class="shop" href="https://www.ebay.com"><span class="tile" style="background:#0064d2;color:#fff" aria-hidden="true">e</span><span class="txt"><b dir="ltr">eBay</b><span data-d="0"></span><span class="on" data-k="shop"></span></span></a><a class="dl" data-k="dl" data-n="eBay" href="https://play.google.com/store/apps/details?id=com.ebay.mobile"></a></li>
+<li><a class="shop" href="https://www.trendyol.com"><span class="tile" style="background:#f27a1a;color:#fff" aria-hidden="true">T</span><span class="txt"><b dir="ltr">Trendyol</b><span data-d="1"></span><span class="on" data-k="shop"></span></span></a><a class="dl" data-k="dl" data-n="Trendyol" href="https://play.google.com/store/apps/details?id=trendyol.com"></a></li>
+<li><a class="shop" href="https://www.noon.com"><span class="tile" style="background:#feee00;color:#1b1b1f" aria-hidden="true">n</span><span class="txt"><b dir="ltr">Noon</b><span data-d="2"></span><span class="on" data-k="shop"></span></span></a><a class="dl" data-k="dl" data-n="Noon" href="https://play.google.com/store/apps/details?id=com.noon.buyerapp"></a></li>
+<li><a class="shop" href="https://www.banggood.com"><span class="tile" style="background:#c81e1e;color:#fff" aria-hidden="true">B</span><span class="txt"><b dir="ltr">Banggood</b><span data-d="3"></span><span class="on" data-k="shop"></span></span></a><a class="dl" data-k="dl" data-n="Banggood" href="https://play.google.com/store/apps/details?id=com.banggood.client"></a></li>
+<li><a class="shop" href="https://www.aliexpress.com"><span class="tile" style="background:#e62e04;color:#fff" aria-hidden="true">A</span><span class="txt"><b dir="ltr">AliExpress</b><span data-d="4"></span><span class="on" data-k="shop"></span></span></a><a class="dl" data-k="dl" data-n="AliExpress" href="https://play.google.com/store/apps/details?id=com.alibaba.aliexpresshd"></a></li>
+<li><a class="shop" href="https://www.temu.com"><span class="tile" style="background:#fb7701;color:#fff" aria-hidden="true">T</span><span class="txt"><b dir="ltr">Temu</b><span data-d="5"></span><span class="on" data-k="shop"></span></span></a><a class="dl" data-k="dl" data-n="Temu" href="https://play.google.com/store/apps/details?id=com.einnovation.temu"></a></li>
+<li><a class="shop" href="https://www.shein.com"><span class="tile" style="background:#fff;color:#111" aria-hidden="true">S</span><span class="txt"><b dir="ltr">SHEIN</b><span data-d="1"></span><span class="on" data-k="shop"></span></span></a><a class="dl" data-k="dl" data-n="SHEIN" href="https://play.google.com/store/apps/details?id=com.zzkko"></a></li>
+<li><a class="shop" href="https://www.amazon.com"><span class="tile" style="background:#ff9900;color:#131921" aria-hidden="true">a</span><span class="txt"><b dir="ltr">Amazon</b><span data-d="6"></span><span class="on" data-k="shop"></span></span></a><a class="dl" data-k="dl" data-n="Amazon" href="https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping"></a></li>
+<li><a class="shop" href="https://www.jumia.com"><span class="tile" style="background:#2e2e38;color:#f68b1e" aria-hidden="true">J</span><span class="txt"><b dir="ltr">Jumia</b><span data-d="2"></span><span class="on" data-k="shop"></span></span></a><a class="dl" data-k="dl" data-n="Jumia" href="https://play.google.com/store/apps/details?id=com.jumia.android"></a></li>
+<li><a class="shop" href="https://www.alibaba.com"><span class="tile" style="background:#fff;color:#e85d00" aria-hidden="true">A</span><span class="txt"><b dir="ltr">Alibaba</b><span data-d="7"></span><span class="on" data-k="shop"></span></span></a><a class="dl" data-k="dl" data-n="Alibaba" href="https://play.google.com/store/apps/details?id=com.alibaba.intl.android.apps.poseidon"></a></li>
+</ul>
+</main>
+<dialog id="box"><h3 id="title"></h3><div id="body"></div></dialog>
+<script>
+const L={"fr": {"tag": "Tout votre shopping au même endroit", "h1": "Achetez futé", "h2": "Économisez plus !", "sub": "Découvrez les meilleures offres et applications", "go": "Explorer maintenant", "dl": "Télécharger", "pick": "Choisir la langue", "auto": "Langue du téléphone", "shop": "Acheter en ligne", "d": ["Articles neufs et d’occasion", "Mode et beauté", "Électronique et maison", "Gadgets et outils", "Vendeurs du monde entier", "Maison, mode et plus", "Livres, électronique et plus", "Vente en gros"]}, "en": {"tag": "All your shopping in one place", "h1": "Shop Smarter", "h2": "Save More !", "sub": "Discover the best deals and apps", "go": "Explore now", "dl": "Download", "pick": "Choose language", "auto": "Phone language", "shop": "Shop online", "d": ["New and used items", "Fashion and beauty", "Electronics and home", "Gadgets and tools", "Items from global sellers", "Home, fashion and more", "Books, electronics and more", "Wholesale and bulk orders"]}, "es": {"tag": "Todas tus compras en un solo lugar", "h1": "Compra mejor", "h2": "¡Ahorra más!", "sub": "Descubre las mejores ofertas y apps", "go": "Explorar ahora", "dl": "Descargar", "pick": "Elegir idioma", "auto": "Idioma del teléfono", "shop": "Comprar en línea", "d": ["Artículos nuevos y usados", "Moda y belleza", "Electrónica y hogar", "Gadgets y herramientas", "Vendedores de todo el mundo", "Hogar, moda y más", "Libros, electrónica y más", "Compras al por mayor"]}, "pt": {"tag": "Todas as suas compras num só lugar", "h1": "Compre melhor", "h2": "Economize mais!", "sub": "Descubra as melhores ofertas e apps", "go": "Explorar agora", "dl": "Baixar", "pick": "Escolher idioma", "auto": "Idioma do telefone", "shop": "Comprar online", "d": ["Itens novos e usados", "Moda e beleza", "Eletrônicos e casa", "Gadgets e ferramentas", "Vendedores do mundo todo", "Casa, moda e mais", "Livros, eletrônicos e mais", "Compras no atacado"]}, "de": {"tag": "Alles Shopping an einem Ort", "h1": "Clever shoppen", "h2": "Mehr sparen!", "sub": "Die besten Angebote und Apps entdecken", "go": "Jetzt entdecken", "dl": "Laden", "pick": "Sprache wählen", "auto": "Telefonsprache", "shop": "Online einkaufen", "d": ["Neue und gebrauchte Artikel", "Mode und Beauty", "Elektronik und Haushalt", "Gadgets und Werkzeug", "Händler aus aller Welt", "Haushalt, Mode und mehr", "Bücher, Elektronik und mehr", "Großhandel"]}, "ru": {"tag": "Все покупки в одном месте", "h1": "Покупайте умнее", "h2": "Экономьте больше!", "sub": "Лучшие предложения и приложения", "go": "Смотреть", "dl": "Скачать", "pick": "Выберите язык", "auto": "Язык телефона", "shop": "Купить на сайте", "d": ["Новые и б/у товары", "Мода и красота", "Электроника и дом", "Гаджеты и инструменты", "Продавцы со всего мира", "Дом, мода и другое", "Книги, электроника и другое", "Оптовые закупки"]}, "it": {"tag": "Tutto il tuo shopping in un posto", "h1": "Compra meglio", "h2": "Risparmia di più!", "sub": "Scopri le migliori offerte e app", "go": "Esplora ora", "dl": "Scarica", "pick": "Scegli la lingua", "auto": "Lingua del telefono", "shop": "Acquista online", "d": ["Articoli nuovi e usati", "Moda e bellezza", "Elettronica e casa", "Gadget e utensili", "Venditori da tutto il mondo", "Casa, moda e altro", "Libri, elettronica e altro", "Acquisti all’ingrosso"]}, "ko": {"tag": "모든 쇼핑을 한곳에서", "h1": "똑똑하게 쇼핑", "h2": "더 많이 절약!", "sub": "최고의 혜택과 앱을 만나보세요", "go": "지금 둘러보기", "dl": "다운로드", "pick": "언어 선택", "auto": "휴대전화 언어", "shop": "온라인 쇼핑", "d": ["새 상품과 중고 상품", "패션과 뷰티", "전자제품과 생활용품", "가젯과 공구", "전 세계 판매자의 상품", "생활, 패션 등", "도서, 전자제품 등", "도매와 대량 주문"]}, "ja": {"tag": "お買い物をまとめて一か所に", "h1": "賢くお買い物", "h2": "もっとお得に！", "sub": "お得な情報とアプリを見つけよう", "go": "今すぐ見る", "dl": "ダウンロード", "pick": "言語を選択", "auto": "端末の言語", "shop": "サイトで買う", "d": ["新品と中古品", "ファッションと美容", "家電と生活用品", "ガジェットと工具", "世界中の出品者の商品", "生活用品、服など", "本、家電など", "卸売と大量注文"]}, "nl": {"tag": "Al je winkelen op één plek", "h1": "Slimmer shoppen", "h2": "Meer besparen!", "sub": "Ontdek de beste deals en apps", "go": "Nu ontdekken", "dl": "Download", "pick": "Taal kiezen", "auto": "Taal van telefoon", "shop": "Online winkelen", "d": ["Nieuw en tweedehands", "Mode en beauty", "Elektronica en wonen", "Gadgets en gereedschap", "Verkopers wereldwijd", "Wonen, mode en meer", "Boeken, elektronica en meer", "Groothandel"]}, "tr": {"tag": "Tüm alışverişin tek yerde", "h1": "Akıllı alışveriş", "h2": "Daha çok tasarruf!", "sub": "En iyi fırsatları ve uygulamaları keşfet", "go": "Şimdi keşfet", "dl": "İndir", "pick": "Dil seçin", "auto": "Telefon dili", "shop": "Siteden alışveriş", "d": ["Yeni ve ikinci el ürünler", "Moda ve güzellik", "Elektronik ve ev", "Cihazlar ve aletler", "Dünyanın her yerinden satıcılar", "Ev, moda ve dahası", "Kitap, elektronik ve dahası", "Toptan alışveriş"]}, "pl": {"tag": "Wszystkie zakupy w jednym miejscu", "h1": "Kupuj mądrzej", "h2": "Oszczędzaj więcej!", "sub": "Odkryj najlepsze oferty i aplikacje", "go": "Odkryj teraz", "dl": "Pobierz", "pick": "Wybierz język", "auto": "Język telefonu", "shop": "Kup online", "d": ["Nowe i używane", "Moda i uroda", "Elektronika i dom", "Gadżety i narzędzia", "Sprzedawcy z całego świata", "Dom, moda i inne", "Książki, elektronika i inne", "Zakupy hurtowe"]}, "id": {"tag": "Semua belanja di satu tempat", "h1": "Belanja cerdas", "h2": "Hemat lebih!", "sub": "Temukan penawaran dan aplikasi terbaik", "go": "Jelajahi", "dl": "Unduh", "pick": "Pilih bahasa", "auto": "Bahasa ponsel", "shop": "Belanja online", "d": ["Barang baru dan bekas", "Fesyen dan kecantikan", "Elektronik dan rumah", "Gadget dan perkakas", "Penjual dari seluruh dunia", "Rumah, fesyen, dan lainnya", "Buku, elektronik, dan lainnya", "Grosir dan partai besar"]}, "th": {"tag": "ช้อปปิ้งครบในที่เดียว", "h1": "ช้อปอย่างฉลาด", "h2": "ประหยัดกว่า !", "sub": "ค้นพบดีลและแอปที่ดีที่สุด", "go": "สำรวจเลย", "dl": "ดาวน์โหลด", "pick": "เลือกภาษา", "auto": "ภาษาของโทรศัพท์", "shop": "ช้อปออนไลน์", "d": ["สินค้าใหม่และมือสอง", "แฟชั่นและความงาม", "อิเล็กทรอนิกส์และของใช้ในบ้าน", "แกดเจ็ตและเครื่องมือ", "ผู้ขายจากทั่วโลก", "ของใช้ในบ้าน แฟชั่น และอื่นๆ", "หนังสือ อิเล็กทรอนิกส์ และอื่นๆ", "ขายส่งและสั่งจำนวนมาก"]}, "vi": {"tag": "Mua sắm tất cả tại một nơi", "h1": "Mua thông minh", "h2": "Tiết kiệm hơn!", "sub": "Khám phá ưu đãi và ứng dụng tốt nhất", "go": "Khám phá ngay", "dl": "Tải về", "pick": "Chọn ngôn ngữ", "auto": "Ngôn ngữ điện thoại", "shop": "Mua trên web", "d": ["Hàng mới và đã qua sử dụng", "Thời trang và làm đẹp", "Điện tử và gia dụng", "Thiết bị và dụng cụ", "Người bán toàn cầu", "Gia dụng, thời trang và hơn nữa", "Sách, điện tử và hơn nữa", "Mua sỉ số lượng lớn"]}, "zh": {"tag": "一站式购物", "h1": "聪明购物", "h2": "省得更多！", "sub": "发现最佳优惠和应用", "go": "立即探索", "dl": "下载", "pick": "选择语言", "auto": "手机语言", "shop": "网上购物", "d": ["全新和二手商品", "时尚与美妆", "电子产品与家居", "数码配件与工具", "全球卖家商品", "家居、时尚等", "图书、电子产品等", "批发与大宗采购"]}, "ar": {"tag": "كل تسوقك في مكان واحد", "h1": "تسوّق بذكاء", "h2": "ووفّر أكثر !", "sub": "اكتشف أفضل العروض والتطبيقات", "go": "استكشف الآن", "dl": "تحميل", "pick": "اختر اللغة", "auto": "لغة الهاتف", "shop": "تسوّق عبر الموقع", "d": ["منتجات جديدة ومستعملة", "أزياء وجمال", "إلكترونيات ومنزل", "أجهزة ذكية وأدوات", "منتجات من بائعين حول العالم", "منزل وأزياء والمزيد", "كتب وإلكترونيات والمزيد", "بيع بالجملة وكميات كبيرة"]}};
+const NAMES={"fr": ["🇫🇷", "Français"], "en": ["🇬🇧", "English"], "es": ["🇪🇸", "Español"], "pt": ["🇧🇷", "Português"], "de": ["🇩🇪", "Deutsch"], "ru": ["🇷🇺", "Русский"], "it": ["🇮🇹", "Italiano"], "ko": ["🇰🇷", "한국어"], "ja": ["🇯🇵", "日本語"], "nl": ["🇳🇱", "Nederlands"], "tr": ["🇹🇷", "Türkçe"], "pl": ["🇵🇱", "Polski"], "id": ["🇮🇩", "Bahasa Indonesia"], "th": ["🇹🇭", "ไทย"], "vi": ["🇻🇳", "Tiếng Việt"], "zh": ["🇨🇳", "简体中文"], "ar": ["🇸🇦", "العربية"]};
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+let saved='auto';try{saved=JSON.parse(localStorage.getItem('al_lang'))||'auto'}catch{}
+const phone=()=>{let c=navigator.language.slice(0,2);if(c=='in')c='id';return L[c]?c:'en'};
+const pickLang=()=>L[saved]?saved:phone();
+let lang=pickLang();
+function fit(e){e.style.transform='';const k=e.clientWidth/e.scrollWidth;if(k<1){e.style.transformOrigin=e.dir=='rtl'?'right':'left';e.style.transform='scale('+k+')'}}
+function paint(){
+ const t=L[lang];document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';
+ all('[data-h]').forEach(e=>{e.dir=lang=='ar'?'rtl':'ltr';e.textContent=t[e.dataset.h]+(e.dataset.h=='go'?'  ›':'');fit(e)});
+ all('[data-k]').forEach(e=>{e.textContent=t[e.dataset.k];if(e.dataset.n)e.setAttribute('aria-label',t.dl+' '+e.dataset.n)});
+ all('[data-d]').forEach(e=>{e.textContent=t.d[e.dataset.d]});
+ $('#ex').setAttribute('aria-label',t.go);$('#lg').textContent=lang.toUpperCase()+' ▾';
+}
+$('#pl').onclick=()=>{
+ let dn;try{dn=new Intl.DisplayNames([lang],{type:'language'})}catch{}
+ $('#title').textContent=L[lang].pick;$('#body').replaceChildren();
+ ['auto',...Object.keys(L)].forEach(c=>{
+  const b=document.createElement('button');b.className='opt'+(saved==c?' on':'');
+  if(c=='auto')b.textContent=L[lang].auto;
+  else{const [flag,native]=NAMES[c],n=(dn&&dn.of(c=='zh'?'zh-Hans':c))||native;b.textContent=flag+'  '+n;
+   if(n.toLowerCase()!=native.toLowerCase()){const s=document.createElement('small');s.textContent=native;s.dir='auto';b.append(s)}}
+  b.onclick=()=>{saved=c;try{localStorage.setItem('al_lang',JSON.stringify(c))}catch{}lang=pickLang();$('#box').close();paint()};
+  $('#body').append(b)});
+ $('#box').showModal();
+};
+$('#box').onclick=e=>{if(e.target==e.currentTarget)e.currentTarget.close()};
+$('#ex').onclick=()=>{$('ul').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+paint();
+</script>
+</body>
+</html>
